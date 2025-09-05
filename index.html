@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>WebGIS UMKM Kuliner Bandung</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Courgette&family=Poppins:wght@400;600&display=swap');
+    body { font-family: 'Poppins', sans-serif; margin:0; background:#F5F5F5; }
+
+    .overlay-pink { background:rgba(209,50,96,0.8); }
+    .handwritten-title { font-family:'Courgette',cursive; font-size:2.5rem; color:#6b9e44; font-weight:600; }
+    .btn-green { background:#3F6B21; color:white; font-weight:600; border-radius:15px; padding:0.5rem 1.2rem; transition:.3s; }
+    .btn-green:hover { background:#6b9e44; }
+    .polaroid { background:white; padding:8px 10px 18px; box-shadow:0 4px 8px rgba(0,0,0,.35); max-width:220px; border-radius:8px; }
+    .polaroid img { border-radius:10px; width:100%; height:160px; object-fit:cover; }
+
+    /* === RESPONSIVE === */
+    @media (max-width: 1024px) {
+      .handwritten-title { font-size:2rem; }
+      nav { font-size:3rem; }
+    }
+
+    @media (max-width: 768px) {
+      .handwritten-title { font-size:1.8rem; text-align:center; }
+      .polaroid { max-width:160px; }
+      .polaroid img { height:120px; }
+      nav { flex-wrap:wrap; padding:0.5rem 1rem; }
+      nav input { width:120px; }
+    }
+
+    @media (max-width: 640px) {
+      .handwritten-title { font-size:1.6rem; }
+      .polaroid { max-width:140px; }
+      .polaroid img { height:100px; }
+      section#tentang-kontak { grid-template-columns: 1fr !important; }
+      footer { text-align:center; }
+      footer .flex { flex-direction:column; gap:1rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HERO -->
+  <section class="relative bg-[url('https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/aa38ebe5-9381-459d-81a3-ccbb1d0972b3.png')] bg-cover bg-center min-h-[600px] px-6 md:px-20">
+    <div class="absolute inset-0 overlay-pink"></div>
+
+    <!-- NAVBAR -->
+    <nav class="relative flex items-center mt-12 mb-10 gap-4 text-sm font-semibold bg-[#3F6B21] rounded-full px-6 py-2 max-w-[900px] mx-auto text-white z-10">
+      <a href="#home">Beranda</a>
+      <a href="#peta">Peta UMKM</a>
+      <a href="#tentang">Tentang</a>
+      <a href="#kontak">Kontak</a>
+      <div class="ml-auto flex items-center gap-2">
+        <input type="text" placeholder="Cari Disini" class="px-2 py-1 text-black rounded-full text-sm">
+        <button class="bg-pink-500 text-white rounded-full px-3 py-1">🔍</button>
+      </div>
+    </nav>
+
+    <!-- HERO CONTENT -->
+    <div class="relative max-w-6xl mx-auto grid md:grid-cols-2 gap-12 items-center text-white z-10">
+      <article class="flex flex-col gap-3">
+        <h1 class="handwritten-title">Sampurasun !</h1>
+        <h2 class="font-extrabold text-xl md:text-2xl text-white">Selamat Datang di WebGIS UMKM Kuliner Bandung</h2>
+        <p class="text-sm md:text-base font-light">
+          Temukan lokasi, informasi dan potensi UMKM Kuliner terbaik di Bandung melalui peta digital interaktif.
+        </p>
+        <p class="text-xs md:text-sm font-semibold mt-3">
+          20 UMKM sudah terdaftar, 100% UMKM bidang kuliner.<br>
+          <span class="text-white">Hayu ah eksplor UMKM Bandung lewat peta interaktif!</span>
+        </p>
+        <a href="#peta" class="btn-green mt-2 inline-block">Jelajahi Peta &raquo;</a>
+      </article>
+
+      <aside class="flex gap-6 justify-center">
+        <div class="polaroid rotate-[-6deg]">
+          <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/5ff2b9ba-f97a-47dc-a5de-15b2e4e123d9.png">
+        </div>
+        <div class="polaroid rotate-[6deg] mt-6">
+          <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/fc24c6a1-6239-4590-a817-d9a011be173b.png">
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- JUDUL PETA -->
+  <section class="py-6 bg-green-700 text-center text-white font-bold text-xl">
+    PETA SEBARAN UMKM KULINER DI BANDUNG
+  </section>
+
+  <!-- PETA -->
+  <section id="peta" class="py-10 px-6 md:px-20">
+    <div class="flex justify-center items-center">
+      <iframe src="PETASEBARANGIS/index.html" width="90%" height="500" class="rounded-xl border-0 shadow-lg"></iframe>
+    </div>
+  </section>
+
+  <!-- TENTANG + KONTAK -->
+  <section id="tentang-kontak" class="grid md:grid-cols-2">
+    <!-- Tentang -->
+    <div id="tentang" class="bg-[#C94C72] text-white p-8 md:p-12">
+      <h3 class="font-bold text-lg mb-4">Tentang</h3>
+      <p>
+        WebGIS ini membantu masyarakat menemukan UMKM di Bandung lewat peta interaktif.
+        Tujuannya sederhana yaitu mempermudah pencarian, mendukung promosi usaha lokal,
+        dan mengenalkan potensi Bandung ke lebih banyak orang.
+        Dengan platform ini, siapa pun bisa lebih mudah menjelajahi kuliner dan produk khas Bandung.
+      </p>
+    </div>
+    <!-- Kontak -->
+    <div id="kontak" class="bg-pink-300 text-green-900 p-8 md:p-12">
+      <h3 class="font-bold text-lg mb-4">Kontak</h3>
+      <p class="mb-3">Punya UMKM di Bandung? Gabung Sekarang!</p>
+      <a href="mailto:dafinaputriramadhanti@gmail.com" class="btn-green mb-4 inline-block">Hubungi Kami</a>
+      <p class="text-sm font-semibold">Email: <span class="underline">dafinaputriramadhanti@gmail.com</span></p>
+      <p class="text-sm font-semibold">Instagram: <span class="underline">@dafinaputri_</span></p>
+    </div>
+  </section>
+
+  <!-- DUKUNGAN -->
+  <section id="dukungan" class="bg-pink-400 py-8 text-center text-green-900 font-semibold">
+    "Setiap suapan kuliner UMKM, adalah dukungan kecil yang membuat Bandung tetap hidup dan berkembang."
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="bg-green-800 py-6 px-6 md:px-20 text-white">
+    <div class="max-w-6xl mx-auto flex flex-col md:flex-row items-center justify-between gap-6">
+      <div class="flex gap-6 items-center">
+       <img src="image/LOGO_GIS.png" alt="Logo GIS" class="h-10">
+    <img src="image/LOGO_MBC.png" alt="Logo MBC" class="h-10">
+      </div>
+      <div class="text-center md:text-right font-semibold">
+        © copyright MBC 2025
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>
